@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Команда — Цитадель</title>
+  <meta name="description" content="Тренерская команда спортивного клуба «Цитадель».">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">Цитадель</span>
+          <span class="brand-sub">Спортивный клуб</span>
+        </span>
+      </a>
+
+      <nav class="nav" data-nav>
+        <a href="index.html" data-nav-link>Главная</a>
+        <a href="about.html" data-nav-link>О нас</a>
+        <a href="services.html" data-nav-link>Услуги</a>
+        <a href="schedule.html" data-nav-link>Расписание</a>
+        <a href="pricing.html" data-nav-link>Цены</a>
+        <a href="team.html" data-nav-link>Команда</a>
+        <a href="account.html" data-nav-link>ЛК</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="schedule.html" class="btn ghost small">Расписание</a>
+        <a href="account.html" class="btn primary small">Войти</a>
+        <button class="nav-toggle" type="button" aria-label="Меню" aria-expanded="false" data-nav-toggle>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M4 7h16v2H4V7zm0 4.5h16v2H4v-2zM4 16h16v2H4v-2z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <div class="kicker">
+              <span class="dot"></span>
+              <span>Команда</span>
+            </div>
+            <h1 class="h1">Люди, с которыми<br>хочется тренироваться долго.</h1>
+            <p class="lead">
+              Здесь — примеры карточек тренеров. В боевой версии вы сможете подставить
+              реальные имена, специализации и фотографии.
+            </p>
+          </div>
+          <aside class="hero-card">
+            <div class="stat">
+              <strong>15+</strong>
+              <span>тренеров разной специализации</span>
+            </div>
+            <div class="divider"></div>
+            <p class="note">
+              Вёрстка рассчитана на любую структуру: от 4–6 ведущих тренеров до полной
+              команды с разбивкой по направлениям.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="h2">Тренерский состав</h2>
+          <p class="sub">
+            Список ниже формируется автоматически из админ‑панели. Добавляйте и удаляйте тренеров —
+            и изменения появятся здесь без правок в коде.
+          </p>
+        </div>
+        <div class="grid-3" data-team-list>
+          <!-- Карточки тренеров будут подставлены скриптом main.js из данных админ‑панели -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">
+            <span class="brand-title">Цитадель</span>
+            <span class="brand-sub">Спортивный клуб</span>
+          </span>
+        </div>
+        <p class="fineprint">
+          © 2026 «Цитадель». Команда и расписание тренеров могут меняться.
+        </p>
+      </div>
+      <div>
+        <div class="footer-links">
+          <a href="schedule.html">Расписание</a>
+          <a href="pricing.html">Цены</a>
+          <a href="team.html">Команда</a>
+          <a href="account.html">Личный кабинет</a>
+        </div>
+        <p class="fineprint">
+          В разработку можно добавить отдельные страницы-темплейты под каждого тренера.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
+

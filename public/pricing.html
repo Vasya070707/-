@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Цены — Цитадель</title>
+  <meta name="description" content="Тарифы и абонементы спортивного клуба «Цитадель».">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">Цитадель</span>
+          <span class="brand-sub">Спортивный клуб</span>
+        </span>
+      </a>
+
+      <nav class="nav" data-nav>
+        <a href="index.html" data-nav-link>Главная</a>
+        <a href="about.html" data-nav-link>О нас</a>
+        <a href="services.html" data-nav-link>Услуги</a>
+        <a href="schedule.html" data-nav-link>Расписание</a>
+        <a href="pricing.html" data-nav-link>Цены</a>
+        <a href="team.html" data-nav-link>Команда</a>
+        <a href="account.html" data-nav-link>ЛК</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="schedule.html" class="btn ghost small">Расписание</a>
+        <a href="account.html" class="btn primary small">Войти</a>
+        <button class="nav-toggle" type="button" aria-label="Меню" aria-expanded="false" data-nav-toggle>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M4 7h16v2H4V7zm0 4.5h16v2H4v-2zM4 16h16v2H4v-2z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <div class="kicker">
+              <span class="dot"></span>
+              <span>Тарифы и абонементы</span>
+            </div>
+            <h1 class="h1">Прозрачная структура цен<br>без скрытых платежей.</h1>
+            <p class="lead">
+              Ниже — пример тарифной сетки. Цифры можно заменить на реальные в любой момент:
+              вёрстка не привязана к БД и легко правится.
+            </p>
+          </div>
+          <aside class="hero-card">
+            <div class="stat">
+              <strong>3</strong>
+              <span>основных тарифа</span>
+            </div>
+            <div class="divider"></div>
+            <p class="note">
+              Можно добавить специальные предложения: корпоративные карты, дневные абонементы,
+              студенческие программы — отдельным блоком.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="h2">Клубные карты</h2>
+          <p class="sub">
+            Размеры сумм ниже — заглушки. Их удобно заменить на реальные значения по вашим условиям.
+          </p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="tag brand">Start</span>
+            <h3>Базовый доступ</h3>
+            <div class="price">
+              <strong>3 900 ₽</strong>
+              <span>/ месяц</span>
+            </div>
+            <ul class="list">
+              <li><span class="check"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M6.6 11.2L3.4 8l1.1-1.1 2.1 2.1L11.5 4l1.1 1.1z"/></svg></span>Посещение зала в дневные часы</li>
+              <li><span class="check"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M6.6 11.2L3.4 8l1.1-1.1 2.1 2.1L11.5 4l1.1 1.1z"/></svg></span>До 8 групповых тренировок в месяц</li>
+              <li><span class="check"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M6.6 11.2L3.4 8l1.1-1.1 2.1 2.1L11.5 4l1.1 1.1z"/></svg></span>Стартовая консультация тренера</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="tag brand">Core</span>
+            <h3>Полный день</h3>
+            <div class="price">
+              <strong>5 900 ₽</strong>
+              <span>/ месяц</span>
+            </div>
+            <ul class="list">
+              <li><span class="check"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M6.6 11.2L3.4 8l1.1-1.1 2.1 2.1L11.5 4l1.1 1.1z"/></svg></span>Полный доступ 07:00–23:00</li>
+              <li><span class="check"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M6.6 11.2L3.4 8l1.1-1.1 2.1 2.1L11.5 4l1.1 1.1z"/></svg></span>Неограниченные групповые тренировки</li>
+              <li><span class="check"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M6.6 11.2L3.4 8l1.1-1.1 2.1 2.1L11.5 4l1.1 1.1z"/></svg></span>1 персональная тренировка / месяц</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="tag brand">Black</span>
+            <h3>Резидент</h3>
+            <div class="price">
+              <strong>9 900 ₽</strong>
+              <span>/ месяц</span>
+            </div>
+            <ul class="list">
+              <li><span class="check"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M6.6 11.2L3.4 8l1.1-1.1 2.1 2.1L11.5 4l1.1 1.1z"/></svg></span>Лимитированный тариф с ограниченным количеством карт</li>
+              <li><span class="check"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M6.6 11.2L3.4 8l1.1-1.1 2.1 2.1L11.5 4l1.1 1.1z"/></svg></span>Приоритетная запись и гостевые визиты</li>
+              <li><span class="check"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M6.6 11.2L3.4 8l1.1-1.1 2.1 2.1L11.5 4l1.1 1.1z"/></svg></span>Скидки на персональные и восстановление</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="h2">Персональные тренировки</h2>
+          <p class="sub">Стоимость указана для примера и не является офертой.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+            <tr>
+              <th>Формат</th>
+              <th>Разовое</th>
+              <th>Пакет 5</th>
+              <th>Пакет 10</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td>Персональная тренировка 1:1</td>
+              <td>3 000 ₽</td>
+              <td>13 500 ₽</td>
+              <td>25 000 ₽</td>
+            </tr>
+            <tr>
+              <td>Персональная тренировка 2 человека</td>
+              <td>3 600 ₽</td>
+              <td>16 000 ₽</td>
+              <td>29 000 ₽</td>
+            </tr>
+            <tr>
+              <td>Детская персональная тренировка</td>
+              <td>2 400 ₽</td>
+              <td>10 500 ₽</td>
+              <td>19 000 ₽</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">
+            <span class="brand-title">Цитадель</span>
+            <span class="brand-sub">Спортивный клуб</span>
+          </span>
+        </div>
+        <p class="fineprint">
+          © 2026 «Цитадель». Все цены на сайте носят справочный характер.
+        </p>
+      </div>
+      <div>
+        <div class="footer-links">
+          <a href="schedule.html">Расписание</a>
+          <a href="pricing.html">Цены</a>
+          <a href="team.html">Команда</a>
+          <a href="account.html">Личный кабинет</a>
+        </div>
+        <p class="fineprint">
+          Для финальной версии добавьте юридическую информацию и ссылки на договор-оферту.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
+

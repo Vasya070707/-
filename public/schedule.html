@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Расписание — Цитадель</title>
+  <meta name="description" content="Расписание тренировок спортивного клуба «Цитадель».">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">Цитадель</span>
+          <span class="brand-sub">Спортивный клуб</span>
+        </span>
+      </a>
+
+      <nav class="nav" data-nav>
+        <a href="index.html" data-nav-link>Главная</a>
+        <a href="about.html" data-nav-link>О нас</a>
+        <a href="services.html" data-nav-link>Услуги</a>
+        <a href="schedule.html" data-nav-link>Расписание</a>
+        <a href="pricing.html" data-nav-link>Цены</a>
+        <a href="team.html" data-nav-link>Команда</a>
+        <a href="account.html" data-nav-link>ЛК</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="schedule.html" class="btn ghost small">Расписание</a>
+        <a href="account.html" class="btn primary small">Войти</a>
+        <button class="nav-toggle" type="button" aria-label="Меню" aria-expanded="false" data-nav-toggle>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M4 7h16v2H4V7zm0 4.5h16v2H4v-2zM4 16h16v2H4v-2z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <section class="hero">
+        <span class="parallax-layer p1" data-parallax="10" aria-hidden="true"></span>
+        <span class="parallax-layer p2" data-parallax="16" aria-hidden="true"></span>
+        <span class="parallax-layer p3" data-parallax="22" aria-hidden="true"></span>
+        <div class="hero-inner">
+          <div>
+            <div class="kicker">
+              <span class="dot"></span>
+              <span>Расписание</span>
+            </div>
+            <h1 class="h1">Структурная неделя,<br>которая помогает держать ритм.</h1>
+            <p class="lead">
+              Ниже — примерная сетка занятий. Конкретные классы и время вы сможете подставить,
+              когда будет готово финальное расписание.
+            </p>
+          </div>
+          <aside class="hero-card">
+            <div class="stat">
+              <strong>ПН–ВС</strong>
+              <span>работаем ежедневно</span>
+            </div>
+            <div class="divider"></div>
+            <p class="note">
+              Для живого проекта здесь можно вывести онлайн‑виджет расписания или интеграцию
+              с CRM, но сейчас — статичная вёрстка без БД.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="h2">Расписание и запись</h2>
+          <p class="sub">
+            Данные приходят с сервера. Нажмите «Записаться» — запись появится в ЛК.
+          </p>
+        </div>
+        <div class="toolbar">
+          <div class="filters" aria-label="Фильтры">
+            <button class="chip active" type="button" data-filter="all">Все дни</button>
+            <button class="chip" type="button" data-filter="weekdays">Будни</button>
+            <button class="chip" type="button" data-filter="weekend">Выходные</button>
+          </div>
+          <a class="btn small" href="account.html">Перейти в ЛК</a>
+        </div>
+        <div style="margin-top:14px;" data-schedule-mount></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">
+            <span class="brand-title">Цитадель</span>
+            <span class="brand-sub">Спортивный клуб</span>
+          </span>
+        </div>
+        <p class="fineprint">
+          © 2026 «Цитадель». Для гостей клуба доступна актуальная версия расписания на ресепшене.
+        </p>
+      </div>
+      <div>
+        <div class="footer-links">
+          <a href="schedule.html">Расписание</a>
+          <a href="pricing.html">Цены</a>
+          <a href="team.html">Команда</a>
+          <a href="account.html">Личный кабинет</a>
+        </div>
+        <p class="fineprint">
+          Здесь можно будет подключить онлайн‑запись, когда появится техническая возможность.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
+

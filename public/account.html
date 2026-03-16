@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет — Цитадель</title>
+  <meta name="description" content="Личный кабинет гостя спортивного клуба «Цитадель». Пока что без авторизации и БД.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">Цитадель</span>
+          <span class="brand-sub">Спортивный клуб</span>
+        </span>
+      </a>
+
+      <nav class="nav" data-nav>
+        <a href="index.html" data-nav-link>Главная</a>
+        <a href="about.html" data-nav-link>О нас</a>
+        <a href="services.html" data-nav-link>Услуги</a>
+        <a href="schedule.html" data-nav-link>Расписание</a>
+        <a href="pricing.html" data-nav-link>Цены</a>
+        <a href="team.html" data-nav-link>Команда</a>
+        <a href="account.html" data-nav-link>ЛК</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="schedule.html" class="btn ghost small">Расписание</a>
+        <a href="account.html" class="btn primary small">Войти</a>
+        <button class="nav-toggle" type="button" aria-label="Меню" aria-expanded="false" data-nav-toggle>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M4 7h16v2H4V7zm0 4.5h16v2H4v-2zM4 16h16v2H4v-2z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container" data-account>
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <div class="kicker">
+              <span class="dot"></span>
+              <span>Личный кабинет</span>
+            </div>
+            <h1 class="h1">Онлайн‑пространство для<br>управления тренировками.</h1>
+            <p class="lead">
+              Здесь вы можете зарегистрироваться, войти и видеть свои записи на тренировки
+              из раздела «Расписание». Всё работает на реальном backend и базе данных.
+            </p>
+          </div>
+          <aside class="hero-card">
+            <div class="stat">
+              <strong>Live</strong>
+              <span>рабочий ЛК</span>
+            </div>
+            <div class="divider"></div>
+            <p class="note">
+              Зарегистрируйтесь по номеру телефона, затем откройте расписание и запишитесь
+              на тренировку — она появится в этом личном кабинете.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="h2">Вход и регистрация</h2>
+          <p class="sub">
+            Введите номер телефона и пароль. При регистрации создаётся реальный аккаунт
+            в базе данных, авторизация идёт по сессии.
+          </p>
+        </div>
+        <!-- Блок авторизации/регистрации (на всю ширину) -->
+        <article class="card" data-auth-block>
+            <div class="tabs" role="tablist" aria-label="Варианты входа">
+              <button class="tab is-active" type="button" role="tab" aria-selected="true" data-auth-tab="login">
+                Вход
+              </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-auth-tab="register">
+                Регистрация
+              </button>
+            </div>
+
+            <!-- Вход -->
+            <form data-login-form aria-label="Форма входа">
+              <div class="field">
+                <label for="login-phone">Телефон</label>
+                <input id="login-phone" name="phone" type="tel" required
+                       autocomplete="tel"
+                       placeholder="+7 (___) ___‑__‑__">
+              </div>
+              <div class="field">
+                <label for="login-password">Пароль</label>
+                <input id="login-password" name="password" type="password" required
+                       minlength="4"
+                       autocomplete="current-password"
+                       placeholder="Введите пароль">
+              </div>
+              <div class="field" style="margin-top:16px;">
+                <button type="submit" class="btn primary" style="width:100%;" data-auth-submit="login">
+                  Войти
+                </button>
+              </div>
+              <p class="hint">
+                Если вы ещё не зарегистрированы, переключитесь на вкладку «Регистрация».
+              </p>
+            </form>
+
+            <!-- Регистрация -->
+            <form data-register-form aria-label="Форма регистрации" style="display:none;">
+              <div class="field">
+                <label for="reg-name">Имя</label>
+                <input id="reg-name" name="name" type="text" required
+                       autocomplete="name"
+                       placeholder="Как к вам обращаться?">
+              </div>
+              <div class="field">
+                <label for="reg-phone">Телефон</label>
+                <input id="reg-phone" name="phone" type="tel" required
+                       autocomplete="tel"
+                       placeholder="+7 (___) ___‑__‑__">
+              </div>
+              <div class="field">
+                <label for="reg-password">Пароль</label>
+                <input id="reg-password" name="password" type="password" required
+                       minlength="4"
+                       autocomplete="new-password"
+                       placeholder="Минимум 4 символа">
+              </div>
+              <div class="field" style="margin-top:16px;">
+                <button type="submit" class="btn primary" style="width:100%;" data-auth-submit="register">
+                  Зарегистрироваться
+                </button>
+              </div>
+              <p class="hint">
+                Номер телефона будет использоваться как логин. После регистрации вы сразу будете авторизованы.
+              </p>
+            </form>
+          </article>
+      </section>
+
+      <section class="section">
+        <!-- Панель авторизованного пользователя (отдельным широким блоком) -->
+        <article class="card" data-panel-block style="display:none;">
+            <h3>Ваш профиль</h3>
+            <p class="sub">
+              Здесь отображается информация о вас и все записи на тренировки.
+            </p>
+
+            <div class="table-wrap" style="margin-top:12px; width:100%; max-width:100%;">
+              <table style="width:100%;">
+                <tbody>
+                <tr>
+                  <th>Имя</th>
+                  <td data-user-name>—</td>
+                </tr>
+                <tr>
+                  <th>Телефон</th>
+                  <td data-user-phone>—</td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="btn small" href="schedule.html">Перейти к расписанию</a>
+              <button type="button" class="btn ghost small" data-logout>Выйти</button>
+            </div>
+
+            <div style="margin-top:20px;">
+              <h3 class="h3" style="margin-bottom:8px;">Ваши записи</h3>
+              <div data-bookings>
+                <div class="card">
+                  <h3>Загрузка…</h3>
+                  <p>Если вы только что зарегистрировались, откройте расписание и запишитесь на тренировку.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">
+            <span class="brand-title">Цитадель</span>
+            <span class="brand-sub">Спортивный клуб</span>
+          </span>
+        </div>
+        <p class="fineprint">
+          © 2026 «Цитадель». Личный кабинет находится в разработке.
+        </p>
+      </div>
+      <div>
+        <div class="footer-links">
+          <a href="schedule.html">Расписание</a>
+          <a href="pricing.html">Цены</a>
+          <a href="team.html">Команда</a>
+          <a href="account.html">Личный кабинет</a>
+        </div>
+        <p class="fineprint">
+          Когда появится backend, этот экран можно связать с вашей CRM или отдельным сервисом.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
+
