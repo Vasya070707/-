@@ -1,6 +1,5 @@
 (async () => {
-  // Этот проект работает через backend (Express + SQLite).
-  // Пароли хешируются на сервере (bcrypt) и корректно сохраняются в БД.
+  
 
   const nav = document.querySelector('[data-nav]');
   const toggle = document.querySelector('[data-nav-toggle]');
@@ -180,7 +179,6 @@
     }
   }
 
-  // Schedule: render from API and allow booking
   const scheduleMount = qs('[data-schedule-mount]');
   if (scheduleMount) {
     const render = (items) => {
@@ -290,7 +288,6 @@
       }
     });
 
-    // Фильтры по дням недели
     const filterChips = qsa('[data-filter]');
     if (filterChips.length) {
       const setFilter = (value) => {
@@ -444,7 +441,6 @@
           return;
         }
 
-        // Админская учётка admin/admin → вход в админ‑панель (через сессию на сервере)
         if (phone.toLowerCase() === 'admin' && password === 'admin') {
           try {
             await api.post('/api/admin/login', { login: phone, password });
@@ -486,7 +482,6 @@
       });
     }
 
-    // Отмена записи из ЛК
     if (ui.bookings) {
       ui.bookings.addEventListener('click', async (e) => {
         const t = e.target;
@@ -502,7 +497,6 @@
           toast('ok', 'Запись отменена', 'Тренировка удалена из вашего личного кабинета.');
           await refreshMe();
         } catch (err) {
-          // Если запись уже не найдена на сервере, просто обновим список и покажем мягкое сообщение
           if (err?.status === 404) {
             toast('warn', 'Запись не найдена', 'Обновили список, актуальных записей может уже не быть.');
             await refreshMe();
@@ -513,7 +507,6 @@
       });
     }
 
-    // Переключатель вкладок вход/регистрация
     const tabs = qsa('[data-auth-tab]');
     const loginView = qs('[data-login-form]');
     const registerView = qs('[data-register-form]');
@@ -545,10 +538,8 @@
     refreshMe();
   }
 
-  // Admin panel: управление тренерами, тренировками и пользователями (всё через SQLite на сервере)
   const adminMount = qs('[data-admin]');
   if (adminMount) {
-    // Проверка доступа
     try {
       await api.get('/api/admin/me');
     } catch {

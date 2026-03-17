@@ -5,7 +5,6 @@ import { Sequelize, DataTypes } from "sequelize";
 import path from "path";
 import { fileURLToPath } from "url";
 
-// --- базовая настройка сервера ---
 const app = express();
 const PORT = 3000;
 
@@ -14,7 +13,7 @@ const __dirname = path.dirname(__filename);
 
 app.use(express.json());
 app.use(
-  session({
+  session({   
     secret: "citadel-secret",
     resave: false,
     saveUninitialized: false,
@@ -30,14 +29,12 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
-// --- инициализация Sequelize + модели ---
 const sequelize = new Sequelize({
   dialect: "sqlite",
   storage: "public/contentDB.sqlite",
   logging: false,
 });
 
-// 1) Пользователь
 const User = sequelize.define("User", {
   id: {
     type: DataTypes.INTEGER,
@@ -59,7 +56,6 @@ const User = sequelize.define("User", {
   },
 });
 
-// 2) Класс (тренировка в расписании)
 const Class = sequelize.define("Class", {
   id: {
     type: DataTypes.INTEGER,
@@ -97,7 +93,6 @@ const Class = sequelize.define("Class", {
   },
 });
 
-// 2.1) Тренер (для страницы "Команда" и админ‑панели)
 const Trainer = sequelize.define("Trainer", {
   id: {
     type: DataTypes.INTEGER,
@@ -114,7 +109,6 @@ const Trainer = sequelize.define("Trainer", {
   },
 });
 
-// 3) Запись пользователя на тренировку
 const Booking = sequelize.define("Booking", {
   id: {
     type: DataTypes.INTEGER,
@@ -129,7 +123,6 @@ Booking.belongsTo(User, { foreignKey: "userId" });
 Class.hasMany(Booking, { foreignKey: "classId", as: "bookings" });
 Booking.belongsTo(Class, { foreignKey: "classId" });
 
-// --- инициализация БД и наполнение расписания ---
 async function initDb() {
   try {
     await sequelize.authenticate();
@@ -184,7 +177,6 @@ async function initDb() {
   }
 }
 
-// --- утилиты ---
 function requireAuth(req, res, next) {
   if (!req.session || !req.session.userId) {
     return res.status(401).json({ error: "UNAUTHORIZED" });
@@ -206,7 +198,7 @@ function sanitizeUser(user) {
   return plain;
 }
 
-// --- Auth API ---
+
 app.post("/api/auth/register", async (req, res) => {
   try {
     const { name, phone, password } = req.body || {};
@@ -221,7 +213,6 @@ app.post("/api/auth/register", async (req, res) => {
       return res.status(409).json({ error: "PHONE_EXISTS" });
     }
 
-    // здесь пароль хэшируется перед сохранением в базу (bcrypt + соль)
     const passwordHash = await bcrypt.hash(password, 10);
     const user = await User.create({ name, phone, passwordHash });
 
@@ -265,7 +256,6 @@ app.post("/api/auth/logout", (req, res) => {
   });
 });
 
-// --- Admin auth (demo: admin/admin) ---
 app.post("/api/admin/login", async (req, res) => {
   const { login, phone, password } = req.body || {};
   const userLogin = String(login || phone || "").trim().toLowerCase();
@@ -274,7 +264,6 @@ app.post("/api/admin/login", async (req, res) => {
   }
   if (userLogin === "admin" && password === "admin") {
     req.session.isAdmin = true;
-    // чтобы не мешать обычной авторизации
     delete req.session.userId;
     return res.json({ ok: true });
   }
@@ -305,7 +294,6 @@ app.get("/api/auth/me", async (req, res) => {
   res.json({ user: sanitizeUser(user) });
 });
 
-// --- Classes + bookings API ---
 app.get("/api/classes", async (req, res) => {
   try {
     const classes = await Class.findAll({
@@ -336,7 +324,6 @@ app.get("/api/classes", async (req, res) => {
   }
 });
 
-// --- Trainers (public) ---
 app.get("/api/trainers", async (req, res) => {
   try {
     const trainers = await Trainer.findAll({ order: [["id", "ASC"]] });
@@ -347,7 +334,6 @@ app.get("/api/trainers", async (req, res) => {
   }
 });
 
-// --- Admin API: trainers ---
 app.get("/api/admin/trainers", requireAdmin, async (req, res) => {
   const trainers = await Trainer.findAll({ order: [["id", "ASC"]] });
   res.json({ trainers: trainers.map((t) => t.toJSON()) });
@@ -370,7 +356,6 @@ app.delete("/api/admin/trainers/:id", requireAdmin, async (req, res) => {
   res.json({ ok: true });
 });
 
-// --- Admin API: classes ---
 app.get("/api/admin/classes", requireAdmin, async (req, res) => {
   const classes = await Class.findAll({ order: [["day", "ASC"], ["time", "ASC"]] });
   res.json({ classes: classes.map((c) => c.toJSON()) });
@@ -402,7 +387,6 @@ app.delete("/api/admin/classes/:id", requireAdmin, async (req, res) => {
   res.json({ ok: true });
 });
 
-// --- Admin API: users ---
 app.get("/api/admin/users", requireAdmin, async (req, res) => {
   const users = await User.findAll({ order: [["id", "ASC"]] });
   const bookings = await Booking.findAll({ attributes: ["id", "userId"] });
@@ -501,7 +485,6 @@ app.post("/api/bookings/:classId/cancel", requireAuth, async (req, res) => {
   }
 });
 
-// --- старт сервера ---
 initDb().then(() => {
   app.listen(PORT, () => console.log(`server started on http://localhost:${PORT}`));
 });
